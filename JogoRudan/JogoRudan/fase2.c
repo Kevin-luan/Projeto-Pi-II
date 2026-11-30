@@ -10,7 +10,7 @@
 
 bool fim = false;
 
-
+bool pas = false;
 // Posicao do personagem
 float pos_x = 500.0f;
 float pos_y = 800.0f;
@@ -729,22 +729,30 @@ void fase2(void)
 
             if (colideComInimigo(pos_x, pos_y,
                 largura_personagem, altura_personagem) >= 0) {
-
+                pas = false;
                 fim = true;
 
             }
 
-            // Quando todos morrem, vem a proxima onda (1, 2, 3, ...)
+            // Quando todos morrem, vem a proxima onda (1, 2, 3, 4 = 10 inimigos)
 
-            if (todosInimigosMortos() && onda_atual < 10) {
+            if (!fim && todosInimigosMortos()) {
 
-                onda_atual++;
+                if (onda_atual < 10) {
 
-                gerarOnda(onda_atual, largura_t, altura_t,
-                    pos_x + largura_personagem / 2.0f,
-                    pos_y + altura_personagem / 2.0f);
-                if (onda_atual >= 10) {
+                    onda_atual++;
+
+                    gerarOnda(onda_atual, largura_t, altura_t,
+                        pos_x + largura_personagem / 2.0f,
+                        pos_y + altura_personagem / 2.0f);
+
+                }
+                else {
+
+                    // matou os 10: vai para a fase final
+                    pas = true;
                     fim = true;
+
                 }
 
             }
@@ -813,6 +821,8 @@ void fase2(void)
 
         }
 
+
+
     }
 
     // Libera os sprites
@@ -845,7 +855,18 @@ void fase2(void)
 
     al_destroy_display(display);
 
-    final();
+    if (pas == true) {
+        final();
+    }
+    else
+    {
+        fim = false;
+        pas = true;
+        fase2E();
+    }
+
+
+
 
 
 }

@@ -66,7 +66,7 @@ void fase1(void) {
     float bola_dy = 0.0f;
     bool bola_ativa = false;
     const float bola_raio = 8.0f;
-    const float velocidade_bola = 6.0f;
+    const float velocidade_bola = 10.0f;
     int contador_tiro_barco = 0;
     const int intervalo_tiro_barco = 20;  // atira a cada 2 s
 
@@ -150,7 +150,7 @@ void fase1(void) {
         al_load_bitmap("assets/sprites/spritesRudan/rudanEsquerda2.png");
 
     ALLEGRO_BITMAP* mapa1 =
-        al_load_bitmap("assets/sprites/spritesRudan/telaMar.png");
+        al_load_bitmap("assets/sprites/spritesRudan/telaMar.JPG ");
 
     // Sprites do barco
     ALLEGRO_BITMAP* barcoDireita =
@@ -629,5 +629,8 @@ void fase1(void) {
     // Só avança para a fase 2 se o jogador sobreviveu
     if (jogadorVivo) {
         fase2E();
+    }
+    if (!jogadorVivo) {
+        fase1E();
     }
 }
